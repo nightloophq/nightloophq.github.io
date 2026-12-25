@@ -617,9 +617,9 @@ h1 {
 
 .page-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: auto 1fr;
-  min-height: calc(100vh - 200px);
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  min-height: auto;
   border: 1px solid var(--panel-border);
   margin-left: 40px;
   margin-right: 40px;
@@ -628,7 +628,6 @@ h1 {
 .cell-label {
   grid-column: 1;
   grid-row: 1;
-  border-right: 1px solid var(--panel-border);
   border-bottom: 1px solid var(--panel-border);
   padding: 1.1rem 1.8rem;
 }
@@ -663,9 +662,8 @@ h1 {
 .cell-heading {
   grid-column: 1;
   grid-row: 2;
-  border-right: 1px solid var(--panel-border);
   border-bottom: none;
-  padding: 2rem 1.8rem 0 1.8rem;
+  padding: 2rem 1.8rem 2.4rem 1.8rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1147,7 +1145,8 @@ h1 {
 
 .versions-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 440px);
+  justify-content: center;
   gap: 24px;
 }
 
