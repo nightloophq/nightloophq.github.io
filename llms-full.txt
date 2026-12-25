@@ -32,7 +32,7 @@ No account. Google AdMob may collect device information and ad identifiers to se
 - Terms of Use: https://nightloophq.github.io/terms-of-use/
 
 ## Developer
-- Email: officialoko@proton.me
+- Email: nightloopstudio.dev@gmail.com
 
 ## Related Terms
 BDIX browser, BDIX streaming, BDIX FTP client, BDIX movie server, BDIX live TV, Bangladeshi streaming app, local FTP media server, Android TV BDIX, free BDIX app

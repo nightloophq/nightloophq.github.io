@@ -15,7 +15,7 @@ oko is a free, lightweight BDIX browser built for BDIX networks in Bangladesh. I
 - Google Play: https://play.google.com/store/apps/details?id=com.okoplayer.app
 - Privacy Policy: https://nightloophq.github.io/privacy-policy/
 - Terms of Use: https://nightloophq.github.io/terms-of-use/
-- Contact: officialoko@proton.me
+- Contact: nightloopstudio.dev@gmail.com
 
 oko connects to BDIX (Bangladesh) FTP media servers. Users must be on a supported BDIX ISP network to access content. The app browses available servers on the local network and streams in-app.
 
