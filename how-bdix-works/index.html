@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <title>How BDIX Works in Bangladesh: FTP Servers &amp; Peering Explained — oko</title>
+    <meta
+      name="description"
+      content="Learn how BDIX (Bangladesh Internet Exchange) works, why BDIX FTP speeds are much faster than normal internet, and why server access depends on your ISP."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="BD" />
+    <link rel="canonical" href="https://nightloophq.github.io/how-bdix-works/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How BDIX Works in Bangladesh: FTP Servers &amp; Peering Explained" />
+    <meta
+      property="og:description"
+      content="Why BDIX traffic stays inside Bangladesh, how local FTP peering works, and why different ISPs open different servers."
+    />
+    <meta property="og:url" content="https://nightloophq.github.io/how-bdix-works/" />
+    <meta property="og:image" content="https://nightloophq.github.io/assets/og.jpg" />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How BDIX Works in Bangladesh: FTP Servers & Peering Explained",
+        "description": "Learn how BDIX (Bangladesh Internet Exchange) works, why BDIX FTP speeds are faster than international traffic, and why server access varies by ISP.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "oko",
+          "url": "https://nightloophq.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "oko",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nightloophq.github.io/assets/icon.png"
+          }
+        },
+        "mainEntityOfPage": "https://nightloophq.github.io/how-bdix-works/"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="oko logo" />
+        <span>oko</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span>/</span>
+        <a href="../blog/">Guides</a>
+        <span>/</span>
+        <span>How BDIX Works</span>
+      </nav>
+
+      <article>
+        <span class="eyebrow">Guide</span>
+        <h1>How BDIX Works in Bangladesh: FTP Servers &amp; Peering Explained</h1>
+        <p class="lead">
+          Why can a movie on a local FTP server load at 50–100 Mbps when your
+          internet package is only 15 Mbps? Here is how BDIX actually works
+          under the hood.
+        </p>
+        <p class="meta">Updated December 25, 2026 &middot; 4 min read</p>
+
+        <h2>What is BDIX?</h2>
+        <p>
+          <strong>BDIX</strong> stands for <strong>Bangladesh Internet Exchange</strong>.
+          It is a national peering network that lets local Internet Service
+          Providers (ISPs) exchange traffic directly inside Bangladesh instead of
+          routing it through expensive international undersea cables.
+        </p>
+        <p>
+          When you open a normal website hosted abroad, your request travels
+          through your ISP, out to an International Internet Gateway (IIG), and
+          across subsea fiber. When you access a BDIX-connected server, the
+          traffic stays completely inside the country—so latency is low and ISPs
+          can offer much higher speed limits than your standard package.
+        </p>
+
+        <h2>Why are BDIX FTP speeds so fast?</h2>
+        <p>
+          Because local peering costs far less than international bandwidth,
+          many broadband ISPs separate your connection into two speed tiers:
+        </p>
+        <ul>
+          <li><strong>International bandwidth:</strong> your advertised plan (for example, 10–30 Mbps) for websites, YouTube, and global apps.</li>
+          <li><strong>BDIX bandwidth:</strong> a separate, often much higher cap (sometimes 50–100 Mbps or unthrottled) for local peered servers.</li>
+        </ul>
+        <p>
+          That is why streaming or downloading from a local BDIX FTP server can
+          feel instant—even when your regular downloads are slower.
+        </p>
+
+        <h2>Why doesn't every ISP open the same FTP servers?</h2>
+        <p>
+          This is the most common point of confusion. BDIX is a shared exchange,
+          not a single database owned by one company. Individual FTP servers are
+          hosted by specific ISPs or local providers, and access depends on
+          <strong>peering agreements</strong> and routing:
+        </p>
+        <ul>
+          <li>If your ISP peers with the provider hosting a server, that server opens quickly over your Wi-Fi.</li>
+          <li>If your ISP does <em>not</em> peer with that host—or blocks/filters the route—the page times out or refuses to connect.</li>
+          <li>Some ISPs also run their own private FTP server exclusively for their subscribers, which won't load from outside networks.</li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>Good to know:</strong> If one FTP server doesn't open, it
+            does not automatically mean your BDIX connection is broken. Your ISP
+            may simply support a different set of peered servers.
+          </p>
+        </div>
+
+        <h2>Why BDIX usually only works on broadband Wi-Fi</h2>
+        <p>
+          BDIX FTP servers are built for local broadband peering. When you are
+          on mobile data (4G/5G) or routed through a VPN, your traffic leaves
+          your ISP's local peering path, so most BDIX servers become unreachable
+          until you switch back to broadband Wi-Fi with any VPN turned off.
+        </p>
+
+        <h2>How to check which servers work on your network</h2>
+        <p>
+          The fastest way to see what works on your current ISP is to turn off
+          mobile data and any VPN, stay on your home Wi-Fi, and test the servers
+          directly. If you specifically want to test CircleFTP, read our
+          <a href="../check-circleftp-isp-access/">guide to checking CircleFTP ISP access</a>.
+          If nothing opens at all, follow our
+          <a href="../bdix-troubleshooting/">BDIX troubleshooting checklist</a>.
+        </p>
+
+        <section class="cta-box">
+          <div>
+            <h3>Skip juggling bookmarks in a browser</h3>
+            <p>Browse movies, shows and live TV from available BDIX servers with oko.</p>
+          </div>
+          <a
+            class="cta-btn"
+            href="https://play.google.com/store/apps/details?id=com.okoplayer.app"
+            target="_blank"
+            rel="noopener"
+            >Get oko on Google Play</a
+          >
+        </section>
+
+        <section class="related">
+          <h2>Related guides</h2>
+          <div class="card-grid">
+            <a class="card" href="../check-circleftp-isp-access/">
+              <span class="card-title">Check CircleFTP ISP Access</span>
+              <span class="card-desc">Verify whether your broadband ISP peers with CircleFTP and other BDIX servers.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+            <a class="card" href="../bdix-troubleshooting/">
+              <span class="card-title">BDIX Troubleshooting</span>
+              <span class="card-desc">Step-by-step fixes when FTP servers time out or refuse to open.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 oko. All rights reserved.</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms-of-use/">Terms of Use</a>
+        <a href="mailto:nightloopstudio.dev@gmail.com">nightloopstudio.dev@gmail.com</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <title>How to Check If Your ISP Has Access to CircleFTP &amp; BDIX Servers — oko</title>
+    <meta
+      name="description"
+      content="Step-by-step guide to check if your Bangladesh broadband ISP has access to CircleFTP and other BDIX FTP servers—and what to do if it doesn't open."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="BD" />
+    <link rel="canonical" href="https://nightloophq.github.io/check-circleftp-isp-access/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How to Check If Your ISP Has Access to CircleFTP &amp; BDIX Servers" />
+    <meta
+      property="og:description"
+      content="Test whether your ISP actually peers with CircleFTP, avoid false negatives from VPNs or Private DNS, and know what to ask ISP support."
+    />
+    <meta property="og:url" content="https://nightloophq.github.io/check-circleftp-isp-access/" />
+    <meta property="og:image" content="https://nightloophq.github.io/assets/og.jpg" />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Check If Your ISP Has Access to CircleFTP & BDIX Servers",
+        "description": "Step-by-step guide to check if your Bangladesh broadband ISP has access to CircleFTP and other BDIX FTP servers.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "oko",
+          "url": "https://nightloophq.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "oko",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nightloophq.github.io/assets/icon.png"
+          }
+        },
+        "mainEntityOfPage": "https://nightloophq.github.io/check-circleftp-isp-access/"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="oko logo" />
+        <span>oko</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span>/</span>
+        <a href="../blog/">Guides</a>
+        <span>/</span>
+        <span>Check CircleFTP ISP Access</span>
+      </nav>
+
+      <article>
+        <span class="eyebrow">How-To Guide</span>
+        <h1>How to Check If Your ISP Has Access to CircleFTP &amp; Other BDIX Servers</h1>
+        <p class="lead">
+          Just because CircleFTP doesn't load on your phone doesn't always mean
+          your ISP lacks access. Run these quick checks first to get a reliable
+          answer.
+        </p>
+        <p class="meta">Updated December 25, 2026 &middot; 4 min read</p>
+
+        <h2>Step 1: Prepare your connection for an accurate test</h2>
+        <p>
+          Before concluding your ISP blocks or lacks access to CircleFTP (or any
+          other BDIX server), eliminate the most common false negatives:
+        </p>
+        <div class="checklist">
+          <ul>
+            <li><strong>Turn off mobile data</strong> and confirm your device is connected to your broadband Wi-Fi only.</li>
+            <li><strong>Disable any VPN or proxy</strong> (including Cloudflare WARP / 1.1.1.1 app).</li>
+            <li><strong>Turn off Private DNS</strong> on Android (<em>Settings &rarr; Network &amp; internet &rarr; Private DNS &rarr; Off</em>) while testing.</li>
+            <li><strong>Disable secure DNS</strong> in Chrome temporarily if your browser redirects HTTP links to HTTPS.</li>
+          </ul>
+        </div>
+
+        <h2>Step 2: Test using HTTP, not just HTTPS</h2>
+        <p>
+          Many BDIX FTP servers operate over plain <code>http://</code> inside
+          the local network rather than <code>https://</code>. Modern browsers
+          sometimes upgrade requests to HTTPS automatically, which causes a
+          connection error even when your ISP has full access.
+        </p>
+        <p>
+          Try opening the server in an incognito window—or directly in a
+          dedicated BDIX app like <strong>oko</strong>—so cached redirects don't
+          interfere with the test.
+        </p>
+
+        <h2>Step 3: Check whether the server is down or unpeered</h2>
+        <p>
+          When a server fails to open, pay attention to the symptom:
+        </p>
+        <ul>
+          <li><strong>Other BDIX servers work, only CircleFTP fails:</strong> either CircleFTP is temporarily down, its domain/IP changed, or your ISP doesn't route/peer with it right now.</li>
+          <li><strong>No BDIX servers open at all:</strong> check your Wi-Fi, VPN, and DNS settings first—or ask your ISP whether BDIX peering is enabled on your package.</li>
+          <li><strong>Works on a laptop/PC over Ethernet, fails on phone:</strong> usually a phone DNS, browser, or VPN app issue rather than an ISP problem.</li>
+        </ul>
+
+        <h2>Step 4: Ask your ISP support the exact right question</h2>
+        <p>
+          Generic questions like <em>"Why isn't my movie site opening?"</em>
+          rarely get a useful answer. Send a short, clear message to your ISP's
+          support page or hotline:
+        </p>
+        <div class="callout">
+          <p>
+            <strong>Message to copy:</strong> "Hi, does my broadband package
+            have active BDIX peering? Also, which BDIX FTP servers (such as
+            CircleFTP or your own FTP server) are currently accessible from my
+            connection?"
+          </p>
+        </div>
+        <p>
+          A good ISP can confirm in a minute whether they peer with CircleFTP,
+          share their official FTP address list, or fix a routing issue on your
+          line.
+        </p>
+
+        <h2>What if your ISP doesn't have access to CircleFTP?</h2>
+        <p>
+          ISP peering varies widely across neighborhoods and packages in
+          Bangladesh. If your ISP confirms they do not peer with CircleFTP:
+        </p>
+        <ul>
+          <li>Use the BDIX servers your ISP <em>does</em> support—many ISPs maintain their own fast local FTP server.</li>
+          <li>Try browsing multiple sources inside <strong>oko</strong> so you aren't locked into a single server.</li>
+          <li>If specific BDIX servers matter to you, ask nearby neighbors which local ISP supports them before switching plans.</li>
+        </ul>
+
+        <section class="cta-box">
+          <div>
+            <h3>Test &amp; browse BDIX servers without browser clutter</h3>
+            <p>oko connects you cleanly to the BDIX FTP servers reachable on your ISP.</p>
+          </div>
+          <a
+            class="cta-btn"
+            href="https://play.google.com/store/apps/details?id=com.okoplayer.app"
+            target="_blank"
+            rel="noopener"
+            >Get oko on Google Play</a
+          >
+        </section>
+
+        <section class="related">
+          <h2>Related guides</h2>
+          <div class="card-grid">
+            <a class="card" href="../bdix-troubleshooting/">
+              <span class="card-title">BDIX Troubleshooting Guide</span>
+              <span class="card-desc">Fixes when BDIX servers refuse to connect, buffer, or time out.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+            <a class="card" href="../bdix-isp-compatibility/">
+              <span class="card-title">BDIX ISP Compatibility FAQ</span>
+              <span class="card-desc">Why servers work on one ISP and not another, plus mobile data &amp; VPN answers.</span>
+              <span class="card-link">Read FAQ &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 oko. All rights reserved.</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms-of-use/">Terms of Use</a>
+        <a href="mailto:nightloopstudio.dev@gmail.com">nightloopstudio.dev@gmail.com</a>
+      </nav>
+    </footer>
+  </body>
+</html>

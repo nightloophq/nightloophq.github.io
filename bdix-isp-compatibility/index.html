@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <title>BDIX ISP Compatibility FAQ: Why Servers Vary by ISP — oko</title>
+    <meta
+      name="description"
+      content="Answers to common BDIX ISP compatibility questions in Bangladesh: why one FTP server works on your friend's ISP but not yours, mobile data, VPNs, and speed limits."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="BD" />
+    <link rel="canonical" href="https://nightloophq.github.io/bdix-isp-compatibility/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="BDIX ISP Compatibility FAQ" />
+    <meta
+      property="og:description"
+      content="Common questions about BDIX peering, ISP differences, mobile data, VPNs, and BDIX speed limits in Bangladesh."
+    />
+    <meta property="og:url" content="https://nightloophq.github.io/bdix-isp-compatibility/" />
+    <meta property="og:image" content="https://nightloophq.github.io/assets/og.jpg" />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does a BDIX FTP server work on my friend's Wi-Fi but not mine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every ISP maintains its own BDIX peering connections and routing rules. If your friend's ISP peers with the server host and yours does not, the server will open on their network and time out on yours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BDIX work on mobile data (4G/5G)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In most cases, no. BDIX FTP servers are built for local broadband peering inside Bangladesh. Switch to your home broadband Wi-Fi to access them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a VPN to access BDIX servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A VPN routes your traffic outside your ISP's local peering network, which prevents BDIX servers from loading. Turn off VPN apps when browsing BDIX."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BDIX bandwidth count toward my regular internet speed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually no. Most broadband ISPs in Bangladesh configure a separate, higher speed limit for BDIX traffic than for international websites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Private DNS block BDIX servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sometimes. Certain local BDIX domains rely on your ISP's DNS to resolve internal IP addresses. Turning Private DNS off helps fix resolution errors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does oko bypass my ISP's BDIX restrictions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. oko is a BDIX browser and media player. It can only load servers that are reachable on your current ISP network."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="oko logo" />
+        <span>oko</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span>/</span>
+        <a href="../blog/">Guides</a>
+        <span>/</span>
+        <span>ISP Compatibility FAQ</span>
+      </nav>
+
+      <article>
+        <span class="eyebrow">FAQ</span>
+        <h1>BDIX ISP Compatibility FAQ</h1>
+        <p class="lead">
+          Quick, straightforward answers to the most common questions about BDIX
+          server compatibility across broadband ISPs in Bangladesh.
+        </p>
+        <p class="meta">Updated December 25, 2026 &middot; 3 min read</p>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Why does a BDIX FTP server work on my friend's Wi-Fi but not mine?</summary>
+            <p>
+              Every ISP maintains its own BDIX peering connections and routing
+              rules. If your friend's ISP peers with the server host and yours
+              does not, the server will open on their network and time out on
+              yours. Some ISPs also host private servers accessible only to
+              their own subscribers.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does BDIX work on mobile data (4G/5G)?</summary>
+            <p>
+              In most cases, no. BDIX FTP servers are built for local broadband
+              peering inside Bangladesh. Turn off mobile data and connect to
+              your broadband Wi-Fi when using BDIX.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I use a VPN to access BDIX servers?</summary>
+            <p>
+              No. A VPN routes your traffic outside your ISP's local peering
+              path, which blocks access to most BDIX servers. Disable VPN apps
+              (including Cloudflare WARP) before opening FTP servers.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does BDIX bandwidth count toward my regular internet speed?</summary>
+            <p>
+              Usually no. Most broadband ISPs in Bangladesh assign a separate,
+              higher speed limit for local BDIX peering than for international
+              websites and streaming platforms.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does Private DNS block BDIX servers?</summary>
+            <p>
+              Sometimes. Certain local BDIX domains rely on your ISP's DNS to
+              resolve internal IP addresses. Turning Private DNS off on Android
+              often fixes servers that refuse to load.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does oko bypass my ISP's BDIX restrictions?</summary>
+            <p>
+              No. <strong>oko</strong> is a free BDIX browser and media player
+              for Android. It gives you a cleaner, faster interface, but it can
+              only browse servers that your current ISP network can reach.
+            </p>
+          </details>
+
+          <details>
+            <summary>How do I know which BDIX servers my ISP supports?</summary>
+            <p>
+              Ask your ISP's support team which BDIX peering servers are enabled
+              on your package, or follow our
+              <a href="../check-circleftp-isp-access/">guide to checking CircleFTP and BDIX access</a>.
+            </p>
+          </details>
+        </div>
+
+        <section class="cta-box">
+          <div>
+            <h3>Ready to browse your ISP's BDIX servers?</h3>
+            <p>Get oko free on Google Play—made for Android phones and Android TV.</p>
+          </div>
+          <a
+            class="cta-btn"
+            href="https://play.google.com/store/apps/details?id=com.okoplayer.app"
+            target="_blank"
+            rel="noopener"
+            >Get oko on Google Play</a
+          >
+        </section>
+
+        <section class="related">
+          <h2>Related guides</h2>
+          <div class="card-grid">
+            <a class="card" href="../how-bdix-works/">
+              <span class="card-title">How BDIX Works in Bangladesh</span>
+              <span class="card-desc">A simple explanation of BDIX peering and FTP speeds.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+            <a class="card" href="../bdix-troubleshooting/">
+              <span class="card-title">BDIX Troubleshooting Guide</span>
+              <span class="card-desc">Step-by-step fixes when servers won't open or time out.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 oko. All rights reserved.</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms-of-use/">Terms of Use</a>
+        <a href="mailto:nightloopstudio.dev@gmail.com">nightloopstudio.dev@gmail.com</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <title>Why BDIX Servers Aren't Opening: Complete Troubleshooting Guide — oko</title>
+    <meta
+      name="description"
+      content="BDIX FTP server not opening or stuck loading? Follow this step-by-step troubleshooting checklist covering VPNs, Private DNS, Wi-Fi, routers, and ISP peering."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="BD" />
+    <link rel="canonical" href="https://nightloophq.github.io/bdix-troubleshooting/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Why BDIX Servers Aren't Opening: Troubleshooting Guide" />
+    <meta
+      property="og:description"
+      content="Fix BDIX server timeouts, blank pages, and unreachable FTP links on Android phones and home Wi-Fi."
+    />
+    <meta property="og:url" content="https://nightloophq.github.io/bdix-troubleshooting/" />
+    <meta property="og:image" content="https://nightloophq.github.io/assets/og.jpg" />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Why BDIX Servers Aren't Opening: Complete Troubleshooting Guide",
+        "description": "Step-by-step troubleshooting guide when BDIX FTP servers won't open, time out, or fail to stream in Bangladesh.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "oko",
+          "url": "https://nightloophq.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "oko",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nightloophq.github.io/assets/icon.png"
+          }
+        },
+        "mainEntityOfPage": "https://nightloophq.github.io/bdix-troubleshooting/"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="oko logo" />
+        <span>oko</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span>/</span>
+        <a href="../blog/">Guides</a>
+        <span>/</span>
+        <span>BDIX Troubleshooting</span>
+      </nav>
+
+      <article>
+        <span class="eyebrow">Troubleshooting</span>
+        <h1>Why BDIX Servers Aren't Opening: Complete Troubleshooting Guide</h1>
+        <p class="lead">
+          If your BDIX FTP server suddenly shows "This site can't be reached,"
+          times out, or buffers endlessly, work through these fixes in order—most
+          issues are solved in the first three steps.
+        </p>
+        <p class="meta">Updated December 25, 2026 &middot; 5 min read</p>
+
+        <h2>1. Confirm you are on broadband Wi-Fi (not mobile data)</h2>
+        <p>
+          BDIX peering works through local broadband networks. If your Wi-Fi
+          drops briefly and your phone switches to mobile data (4G/5G), BDIX
+          links stop loading immediately. Turn off mobile data while testing so
+          Android is forced to use Wi-Fi.
+        </p>
+
+        <h2>2. Turn off VPNs, proxies, and WARP</h2>
+        <p>
+          A VPN routes all traffic through an external server—often outside
+          Bangladesh. That breaks local BDIX routing even when you are sitting
+          right next to your Wi-Fi router. Disable any VPN app (including
+          Cloudflare WARP / 1.1.1.1) and retry.
+        </p>
+
+        <h2>3. Disable Private DNS or custom DNS</h2>
+        <p>
+          Some BDIX FTP domains rely on your ISP's local DNS resolver to point
+          to the right internal IP address. Third-party DNS servers (like
+          <code>dns.google</code>, <code>one.one.one.one</code>, or ad-blocking
+          DNS) may fail to resolve those local domains.
+        </p>
+        <ul>
+          <li>On Android: go to <strong>Settings &rarr; Network &amp; internet &rarr; Private DNS</strong> and switch it to <strong>Off</strong> (or <strong>Automatic</strong>).</li>
+          <li>On your router: if you manually set custom DNS servers, test resetting DNS to automatic/ISP default.</li>
+        </ul>
+
+        <h2>4. Restart your router and reconnect Wi-Fi</h2>
+        <p>
+          Power off your Wi-Fi router for 30 seconds and turn it back on. A
+          stale routing table or DHCP lease can cause BDIX servers to time out
+          even while YouTube and regular websites work normally.
+        </p>
+
+        <h2>5. Try another BDIX server</h2>
+        <p>
+          Individual FTP servers go offline for maintenance or change addresses
+          from time to time. Test a second server before assuming your entire
+          BDIX connection is broken. If another server loads fine, the problem is
+          on the first server's side or your ISP's route to it.
+        </p>
+
+        <h2>6. Check for HTTPS redirect issues</h2>
+        <p>
+          Many local BDIX servers only accept <code>http://</code> connections.
+          If your browser forces HTTPS automatically, you may see an SSL error
+          or timeout. Clear cached site data or open the server in a BDIX-aware
+          app like <strong>oko</strong>.
+        </p>
+
+        <h2>7. Contact your ISP if nothing works</h2>
+        <p>
+          If you have tried all of the above on broadband Wi-Fi with no VPN and
+          zero BDIX servers open, contact your ISP support and ask them to
+          verify that <strong>BDIX peering is active</strong> on your connection
+          and request their current list of working FTP servers.
+        </p>
+
+        <div class="callout">
+          <p>
+            <strong>Trying to verify a specific server?</strong> Read our
+            <a href="../check-circleftp-isp-access/">guide on checking if your ISP has access to CircleFTP</a>.
+          </p>
+        </div>
+
+        <section class="cta-box">
+          <div>
+            <h3>A cleaner way to browse BDIX on Android</h3>
+            <p>Download oko for free on Google Play to browse available FTP servers in one app.</p>
+          </div>
+          <a
+            class="cta-btn"
+            href="https://play.google.com/store/apps/details?id=com.okoplayer.app"
+            target="_blank"
+            rel="noopener"
+            >Get oko on Google Play</a
+          >
+        </section>
+
+        <section class="related">
+          <h2>Related guides</h2>
+          <div class="card-grid">
+            <a class="card" href="../how-bdix-works/">
+              <span class="card-title">How BDIX Works in Bangladesh</span>
+              <span class="card-desc">Understand local peering, BDIX speed caps, and ISP differences.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+            <a class="card" href="../bdix-isp-compatibility/">
+              <span class="card-title">BDIX ISP Compatibility FAQ</span>
+              <span class="card-desc">Quick answers about ISPs, mobile data, VPNs, and server availability.</span>
+              <span class="card-link">Read FAQ &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 oko. All rights reserved.</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms-of-use/">Terms of Use</a>
+        <a href="mailto:nightloopstudio.dev@gmail.com">nightloopstudio.dev@gmail.com</a>
+      </nav>
+    </footer>
+  </body>
+</html>
