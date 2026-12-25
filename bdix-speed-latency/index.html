@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <title>BDIX Speed vs International Bandwidth: Ping, Latency &amp; Streaming Guide — oko</title>
+    <meta
+      name="description"
+      content="Understand BDIX speed vs international IIG bandwidth in Bangladesh: local peering throughput, ping and latency, Wi-Fi vs Ethernet bottlenecks, and how to stop BDIX FTP buffering."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="BD" />
+    <link rel="canonical" href="https://nightloophq.github.io/bdix-speed-latency/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="BDIX Speed vs International Bandwidth: Ping, Latency &amp; Streaming" />
+    <meta
+      property="og:description"
+      content="How BDIX local peering differs from IIG and cache servers, why ping drops to a few milliseconds, and how home Wi-Fi affects BDIX FTP streaming speed."
+    />
+    <meta property="og:url" content="https://nightloophq.github.io/bdix-speed-latency/" />
+    <meta property="og:image" content="https://nightloophq.github.io/assets/og.jpg" />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <script src="../blog/theme.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "BDIX Speed vs International Bandwidth: Ping, Latency & Streaming Guide",
+        "description": "How BDIX speed, IIG international bandwidth, local cache servers, ping, and Wi-Fi throughput affect FTP streaming in Bangladesh.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "oko",
+          "url": "https://nightloophq.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "oko",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nightloophq.github.io/assets/icon.png"
+          }
+        },
+        "mainEntityOfPage": "https://nightloophq.github.io/bdix-speed-latency/"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="oko logo" />
+        <span>oko</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy</a>
+        <button class="theme-btn" id="blogThemeToggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span>/</span>
+        <a href="../blog/">Guides</a>
+        <span>/</span>
+        <span>BDIX Speed &amp; Latency</span>
+      </nav>
+
+      <article>
+        <span class="eyebrow">Networking Guide</span>
+        <h1>BDIX Speed vs International Bandwidth: Ping, Latency &amp; Streaming Explained</h1>
+        <p class="lead">
+          On Bangladesh broadband, "internet speed" is really three separate
+          paths: international bandwidth (IIG), local cache servers, and BDIX
+          peering. Knowing the difference explains why a BDIX movie streams
+          instantly—or why it buffers even on a fast package.
+        </p>
+        <p class="meta">Updated December 25, 2026 &middot; 5 min read</p>
+
+        <h2>Three types of bandwidth on a Bangladesh ISP</h2>
+        <p>
+          Most broadband ISPs divide traffic into distinct queues with separate
+          throughput limits:
+        </p>
+        <ul>
+          <li>
+            <strong>International bandwidth (IIG):</strong> traffic leaving
+            Bangladesh through submarine cables or terrestrial links to reach
+            global websites, cloud apps, and overseas servers. This matches the
+            base Mbps printed on your monthly plan.
+          </li>
+          <li>
+            <strong>Cache / CDN bandwidth (GGC, FNA, etc.):</strong> local cache
+            appliances hosted inside Bangladesh for platforms like YouTube or
+            Facebook. Because data is served locally, ISPs often give it a
+            higher speed cap than raw international traffic.
+          </li>
+          <li>
+            <strong>BDIX peering bandwidth:</strong> direct domestic fiber
+            peering between Bangladesh ISPs and local FTP/media servers. Latency
+            is typically 1–10 ms inside the city, and throughput can reach
+            50–100 Mbps depending on your ISP plan.
+          </li>
+        </ul>
+
+        <h2>Ping, latency, and packet loss in plain terms</h2>
+        <p>
+          <strong>Throughput (Mbps)</strong> is how wide the pipe is;
+          <strong>latency (ping in ms)</strong> is how long a single packet
+          takes to go there and back.
+        </p>
+        <ul>
+          <li><strong>Local BDIX ping:</strong> usually under 10 ms when your ISP has a direct peer link.</li>
+          <li><strong>Regional/global ping:</strong> often 40–180 ms depending on the submarine cable route.</li>
+          <li><strong>Packet loss:</strong> even a 1–2% packet drop forces TCP streams to retransmit and pause, which feels like random buffering during HD video playback.</li>
+        </ul>
+
+        <h2>Why a BDIX FTP video still buffers on a fast plan</h2>
+        <p>
+          If your ISP advertises high BDIX speed but movies still pause or take
+          ages to seek, the bottleneck is usually inside your home network or
+          on the server itself:
+        </p>
+        <div class="checklist">
+          <ul>
+            <li><strong>2.4 GHz Wi-Fi congestion:</strong> in apartments, neighboring routers crowd 2.4 GHz channels. Switch to <strong>5 GHz Wi-Fi</strong> or use an Ethernet cable on Android TV and PCs for steady high-bitrate streaming.</li>
+            <li><strong>Single-device saturation:</strong> a large download or game update running on another device can introduce <em>bufferbloat</em>, spiking latency for everyone on the router.</li>
+            <li><strong>Peak-hour server load:</strong> popular BDIX FTP servers serve thousands of viewers at night. If only one server buffers while others play smoothly, the bottleneck is that server's disk or uplink.</li>
+            <li><strong>Router CPU / old hardware:</strong> entry-level routers can drop packets when handling high sustained HTTP/FTP throughput alongside multiple Wi-Fi clients.</li>
+          </ul>
+        </div>
+
+        <h2>How much speed do you actually need for BDIX streaming?</h2>
+        <ul>
+          <li><strong>720p HD:</strong> roughly 3–5 Mbps steady throughput.</li>
+          <li><strong>1080p Full HD:</strong> roughly 8–15 Mbps (higher for uncompressed Blu-ray rips).</li>
+          <li><strong>4K UHD:</strong> roughly 25–50 Mbps steady, low-jitter connection—5 GHz Wi-Fi or wired Ethernet strongly recommended.</li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>Quick check:</strong> If a BDIX speed test looks fast but
+            pages still fail to resolve or route slowly, read our
+            <a href="../bdix-dns-routing-guide/">DNS, IPv6, NAT &amp; peering routing guide</a>.
+          </p>
+        </div>
+
+        <section class="cta-box">
+          <div>
+            <h3>Stream smoothly from local BDIX FTP servers</h3>
+            <p>oko is a lightweight BDIX browser built for fast local playback on Android &amp; Android TV.</p>
+          </div>
+          <a
+            class="cta-btn"
+            href="https://play.google.com/store/apps/details?id=com.okoplayer.app"
+            target="_blank"
+            rel="noopener"
+            >Get oko on Google Play</a
+          >
+        </section>
+
+        <section class="related">
+          <h2>Related networking guides</h2>
+          <div class="card-grid">
+            <a class="card" href="../bdix-dns-routing-guide/">
+              <span class="card-title">DNS, IPv6, NAT &amp; Peering Explained</span>
+              <span class="card-desc">How ISP DNS, Private DNS, CGNAT, and BGP routes affect BDIX access.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+            <a class="card" href="../how-bdix-works/">
+              <span class="card-title">How BDIX Works in Bangladesh</span>
+              <span class="card-desc">The basics of local peering and why every ISP sees different FTP servers.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 oko. All rights reserved.</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms-of-use/">Terms of Use</a>
+        <a href="mailto:nightloopstudio.dev@gmail.com">nightloopstudio.dev@gmail.com</a>
+      </nav>
+    </footer>
+  </body>
+</html>

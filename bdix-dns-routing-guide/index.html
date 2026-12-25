@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <title>DNS, IPv6, CGNAT &amp; Peering: How Routing Affects BDIX Access — oko</title>
+    <meta
+      name="description"
+      content="Learn how ISP DNS, Private DNS, CGNAT vs Real IP, IPv4/IPv6, and BGP peering routes affect BDIX FTP server access in Bangladesh—plus how to check with ping and traceroute."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="BD" />
+    <link rel="canonical" href="https://nightloophq.github.io/bdix-dns-routing-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="DNS, IPv6, CGNAT &amp; Peering: How Routing Affects BDIX Access" />
+    <meta
+      property="og:description"
+      content="A clear networking guide to DNS resolution, Real IP vs CGNAT, IPv6, and traceroute checks for Bangladesh broadband and BDIX servers."
+    />
+    <meta property="og:url" content="https://nightloophq.github.io/bdix-dns-routing-guide/" />
+    <meta property="og:image" content="https://nightloophq.github.io/assets/og.jpg" />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <script src="../blog/theme.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "DNS, IPv6, CGNAT & Peering: How Routing Affects BDIX Access",
+        "description": "How ISP DNS, Private DNS, CGNAT vs Real IP, IPv4/IPv6 fallback, and BGP peering affect BDIX FTP access in Bangladesh.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "oko",
+          "url": "https://nightloophq.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "oko",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nightloophq.github.io/assets/icon.png"
+          }
+        },
+        "mainEntityOfPage": "https://nightloophq.github.io/bdix-dns-routing-guide/"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="../" class="brand">
+        <img src="../assets/icon.png" alt="oko logo" />
+        <span>oko</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy</a>
+        <button class="theme-btn" id="blogThemeToggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span>/</span>
+        <a href="../blog/">Guides</a>
+        <span>/</span>
+        <span>DNS, NAT &amp; Peering</span>
+      </nav>
+
+      <article>
+        <span class="eyebrow">Networking Guide</span>
+        <h1>DNS, IPv6, CGNAT &amp; Peering: How Broadband Routing Affects BDIX Access</h1>
+        <p class="lead">
+          Two homes on the same street can have completely different BDIX
+          experiences. The culprit is rarely the phone or app—it is usually
+          DNS resolution, NAT configuration, or how your ISP routes domestic
+          peering traffic.
+        </p>
+        <p class="meta">Updated December 25, 2026 &middot; 6 min read</p>
+
+        <h2>ISP DNS vs public DNS (1.1.1.1 / 8.8.8.8)</h2>
+        <p>
+          <strong>DNS</strong> turns a friendly domain name into an IP address.
+          When you browse international sites, public resolvers like Cloudflare
+          (<code>1.1.1.1</code>) or Google (<code>8.8.8.8</code>) work great.
+          However, for local BDIX FTP servers:
+        </p>
+        <ul>
+          <li>Some FTP domains use split-horizon or private DNS records that only your <strong>ISP's local DNS resolver</strong> knows how to answer.</li>
+          <li>Android's <strong>Private DNS</strong> (DNS-over-TLS) bypasses your router and ISP resolver entirely, which can cause local BDIX hostnames to fail with <em>DNS_PROBE_FINISHED_NXDOMAIN</em>.</li>
+          <li>If a server fails to resolve on Wi-Fi, turn Private DNS off temporarily so your device queries your ISP DNS directly.</li>
+        </ul>
+
+        <h2>CGNAT vs Real IP (Public IP) — do you need a Real IP for BDIX?</h2>
+        <p>
+          Most residential broadband plans in Bangladesh use <strong>CGNAT</strong>
+          (Carrier-Grade NAT), meaning hundreds of subscribers share a single
+          public IPv4 address. A <strong>Real IP</strong> gives your router its
+          own dedicated public address.
+        </p>
+        <ul>
+          <li><strong>For normal BDIX browsing and streaming:</strong> you do <em>not</em> need a Real IP. BDIX peering works identically over CGNAT as long as your ISP routes the subnet through the exchange.</li>
+          <li><strong>When Real IP matters:</strong> hosting your own server, port forwarding, remote access, or strict peer-to-peer gaming—not for opening local FTP media servers.</li>
+        </ul>
+
+        <h2>How IPv4 and IPv6 affect local FTP servers</h2>
+        <p>
+          Many BDIX FTP servers are still reachable over <strong>IPv4</strong>
+          only. If your ISP has a misconfigured dual-stack IPv6 setup, browsers
+          can stall while waiting for an IPv6 lookup to time out before falling
+          back to IPv4. Disabling IPv6 on a misbehaving router—or asking your
+          ISP to verify their route—can immediately speed up page loads.
+        </p>
+
+        <h2>How to check if your traffic stays on BDIX (ping &amp; traceroute)</h2>
+        <p>
+          On a PC or laptop connected to your broadband Wi-Fi, you can check
+          whether a BDIX server is actually routed locally using built-in
+          network tools:
+        </p>
+        <ul>
+          <li><strong>Ping test:</strong> run <code>ping server-hostname</code> in Command Prompt or Terminal. A healthy local BDIX peer typically replies in <strong>1–15 ms</strong> with 0% packet loss.</li>
+          <li><strong>Traceroute test:</strong> run <code>tracert server-hostname</code> (Windows) or <code>traceroute server-hostname</code> (Linux/macOS). Local peering reaches the destination in just a handful of domestic hops without passing through overseas nodes.</li>
+        </ul>
+        <p>
+          If the trace times out right after your ISP's gateway router, that
+          confirms your ISP either lacks a peering route to that server or is
+          blocking the path—not a problem with your device.
+        </p>
+
+        <div class="callout">
+          <p>
+            <strong>Testing a specific FTP server?</strong> Follow our practical
+            <a href="../check-circleftp-isp-access/">checklist to verify whether your ISP has access to CircleFTP</a>
+            before contacting support.
+          </p>
+        </div>
+
+        <section class="cta-box">
+          <div>
+            <h3>Browse reachable BDIX servers effortlessly</h3>
+            <p>oko is a free BDIX browser and player for Android mobile and Android TV.</p>
+          </div>
+          <a
+            class="cta-btn"
+            href="https://play.google.com/store/apps/details?id=com.okoplayer.app"
+            target="_blank"
+            rel="noopener"
+            >Get oko on Google Play</a
+          >
+        </section>
+
+        <section class="related">
+          <h2>Related guides</h2>
+          <div class="card-grid">
+            <a class="card" href="../bdix-speed-latency/">
+              <span class="card-title">BDIX Speed vs International Bandwidth</span>
+              <span class="card-desc">Compare BDIX peering, IIG, and cache server speeds—and fix Wi-Fi buffering.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+            <a class="card" href="../bdix-troubleshooting/">
+              <span class="card-title">BDIX Troubleshooting Guide</span>
+              <span class="card-desc">Step-by-step fixes for unreachable FTP servers, VPNs, and DNS errors.</span>
+              <span class="card-link">Read guide &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 oko. All rights reserved.</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../blog/">Guides</a>
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="../terms-of-use/">Terms of Use</a>
+        <a href="mailto:nightloopstudio.dev@gmail.com">nightloopstudio.dev@gmail.com</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -20,6 +20,8 @@ oko is a free, lightweight BDIX browser built for BDIX networks in Bangladesh. I
 - Check CircleFTP ISP Access: https://nightloophq.github.io/check-circleftp-isp-access/
 - BDIX Troubleshooting: https://nightloophq.github.io/bdix-troubleshooting/
 - BDIX ISP Compatibility FAQ: https://nightloophq.github.io/bdix-isp-compatibility/
+- BDIX Speed vs International Bandwidth: https://nightloophq.github.io/bdix-speed-latency/
+- DNS, IPv6, CGNAT & Peering Routing: https://nightloophq.github.io/bdix-dns-routing-guide/
 - Contact: nightloopstudio.dev@gmail.com
 
 oko connects to BDIX (Bangladesh) FTP media servers. Users must be on a supported BDIX ISP network to access content. The app browses available servers on the local network and streams in-app.
