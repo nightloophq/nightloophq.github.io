@@ -28,5 +28,5 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://mahidsec.github.io/oko/sitemap.xml
-# llms.txt: https://mahidsec.github.io/oko/llms.txt
+Sitemap: https://nightloophq.github.io/sitemap.xml
+# llms.txt: https://nightloophq.github.io/llms.txt

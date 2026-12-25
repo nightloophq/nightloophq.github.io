@@ -23,13 +23,13 @@ BDIX networks in Bangladesh expose local FTP media servers with movies, series a
 - Connection to a supported BDIX ISP in Bangladesh
 
 ## Privacy
-No account. Google AdMob may collect device information and ad identifiers to serve ads. Local data (watch history, settings, downloads) never leaves the device. Details: https://mahidsec.github.io/oko/privacy-policy/
+No account. Google AdMob may collect device information and ad identifiers to serve ads. Local data (watch history, settings, downloads) never leaves the device. Details: https://nightloophq.github.io/privacy-policy/
 
 ## Links
-- Website: https://mahidsec.github.io/oko/
+- Website: https://nightloophq.github.io/
 - Google Play: https://play.google.com/store/apps/details?id=com.okoplayer.app
-- Privacy Policy: https://mahidsec.github.io/oko/privacy-policy/
-- Terms of Use: https://mahidsec.github.io/oko/terms-of-use/
+- Privacy Policy: https://nightloophq.github.io/privacy-policy/
+- Terms of Use: https://nightloophq.github.io/terms-of-use/
 
 ## Developer
 - Email: officialoko@proton.me
